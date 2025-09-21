@@ -1,0 +1,54 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>To-do List</title>
+<style>
+body{font-family:Arial;margin:30px}
+ul{padding-left:0;list-style:none}
+li{padding:8px;border:1px solid #ddd;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+.done{text-decoration:line-through;opacity:0.6}
+</style>
+</head>
+<body>
+<h2>To-do List (Event Delegation)</h2>
+<input id="taskInput" placeholder="Add task and press Enter" style="width:60%" />
+<ul id="taskList"></ul>
+
+
+<script>
+const input = document.getElementById('taskInput');
+const list = document.getElementById('taskList');
+
+
+// Event delegation: a single listener on the parent <ul>
+list.addEventListener('click', e => {
+const li = e.target.closest('li');
+if (!li) return;
+// toggle complete when clicking text
+if (e.target.classList.contains('remove-btn')) return; // handled separately
+li.classList.toggle('done');
+});
+
+
+list.addEventListener('click', e => {
+if (e.target.classList.contains('remove-btn')){
+const li = e.target.closest('li');
+li.remove();
+}
+});
+
+
+input.addEventListener('keydown', e => {
+if (e.key === 'Enter' && input.value.trim() !== ''){
+const text = input.value.trim();
+const li = document.createElement('li');
+li.innerHTML = `<span>${text}</span> <button class="remove-btn">Remove</button>`;
+list.appendChild(li);
+input.value = '';
+}
+});
+</script>
+</body>
+</html>
